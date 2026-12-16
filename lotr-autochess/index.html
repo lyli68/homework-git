@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>中土自走棋 · 魔戒主题</title>
+<!-- 样式按「基础 → 棋盘 → 面板 → 响应式」拆分，便于维护 -->
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/board.css" />
+<link rel="stylesheet" href="css/panels.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>中土自走棋 <span>LOTR AUTO CHESS</span></h1>
+    <div class="stats">
+      <span class="stat">回合<b id="roundNum">1</b></span>
+      <span class="stat">金币<b id="goldNum">50</b></span>
+      <span class="stat">上阵<b id="boardCount">0</b></span>
+      <span class="stat">利息<b id="interestNum">+5</b></span>
+      <span class="stat phase buy" id="phaseTag">购买阶段</span>
+      <button id="helpBtn" class="mini" type="button">玩法说明</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="boardArea">
+      <div id="board"></div>
+      <div id="banner" class="banner hidden"></div>
+      <div class="hint">点击手牌棋子 → 点击棋盘空格上场；点击场上棋子 → 收回手牌。战斗自动进行。</div>
+    </section>
+
+    <aside id="sidePanel">
+      <div class="panel">
+        <h3>羁绊</h3>
+        <div id="synergyList"></div>
+      </div>
+      <div class="panel">
+        <h3>装备背包</h3>
+        <div id="equipList"></div>
+      </div>
+      <div class="panel">
+        <h3>战报</h3>
+        <div id="log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <section id="handBar">
+    <div class="bar-label"><span>手牌</span><span id="handCount">0 / 8</span></div>
+    <div id="hand"></div>
+    <div id="selectionBar" class="selection-bar hidden"></div>
+  </section>
+
+  <section id="shopBar">
+    <div class="shop-head">
+      <span class="bar-label" style="margin:0">商店</span>
+      <span id="wavePreview"></span>
+      <span class="spacer"></span>
+      <button id="speedBtn" class="mini" type="button" hidden>速度 ×1</button>
+      <button id="pauseBtn" class="mini" type="button" hidden>暂停</button>
+      <button id="rerollBtn" type="button">刷新商店 · 2 金</button>
+      <button id="startBtn" type="button">结束购买 · 开战</button>
+    </div>
+    <div id="shop"></div>
+  </section>
+</div>
+
+<div id="toast"></div>
+<div id="overlay" class="hidden"></div>
+<div id="helpOverlay" class="modal hidden"></div>
+
+<!--
+  为了保持「双击 index.html 即可运行」（file:// 协议），这里使用传统 script 按顺序加载。
+  若改用 ES Module，浏览器会因 CORS 限制而要求启动本地服务器。
+  各文件共享同一个全局作用域，加载顺序即依赖顺序：
+  data → state → pieces → shop → interactions → battle → render → help → main
+-->
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/pieces.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/render.js"></script>
+<script src="js/help.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

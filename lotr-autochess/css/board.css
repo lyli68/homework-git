@@ -1,0 +1,122 @@
+/* =========================================================
+   棋盘与棋子：7×4 棋盘、色块棋子、血条、手牌、胜利横幅
+   ========================================================= */
+
+/* ================= 棋盘 7×4 ================= */
+#boardArea { min-width: 0; position: relative; }
+#board {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 10px;
+  background: linear-gradient(180deg, rgba(40,33,22,.55), rgba(20,16,11,.92));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: inset 0 0 34px rgba(0,0,0,.55);
+}
+.cell {
+  position: relative;
+  aspect-ratio: 1.18 / 1;
+  min-height: 46px;
+  border-radius: 5px;
+  background: rgba(255,255,255,.015);
+  border: 1px solid rgba(201,165,90,.10);
+  display: flex; align-items: stretch; justify-content: stretch;
+  transition: background .15s, border-color .15s;
+}
+.cell.selectable:hover { background: rgba(201,165,90,.06); border-color: rgba(201,165,90,.4); }
+.hint { margin-top: 8px; font-size: 12px; color: var(--muted); letter-spacing: 1px; line-height: 1.7; }
+
+/* ================= 棋子色块 ================= */
+.piece {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 5px;
+  padding: 4px 5px 9px;
+  background-image: linear-gradient(160deg, rgba(255,255,255,.18), rgba(0,0,0,.44));
+  background-color: var(--pc, #555);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 0 10px rgba(0,0,0,.35);
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  transition: box-shadow .1s, transform .1s;
+}
+.piece:hover { box-shadow: inset 0 0 10px rgba(0,0,0,.35), 0 0 0 1px var(--gold); }
+.piece.selected { box-shadow: 0 0 0 2px var(--gold-bright), 0 0 14px rgba(201,165,90,.5); }
+.piece .pname { font-size: 11px; line-height: 1.2; color: #fff8e8; text-shadow: 0 1px 2px rgba(0,0,0,.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.piece .pstar { font-size: 8px; line-height: 1; margin-top: 1px; color: #ffd98a; letter-spacing: 1px; text-shadow: 0 1px 2px #000; }
+.piece .pstats { margin-top: 2px; font-size: 9px; line-height: 1.1; color: rgba(255,245,225,.88); white-space: nowrap; overflow: hidden; }
+.piece .pequip { position: absolute; right: 3px; top: 3px; font-size: 8px; line-height: 1; padding: 2px 3px; border-radius: 3px; color: #f0dfae; background: rgba(0,0,0,.5); }
+.piece .hpbar { position: absolute; left: 4px; right: 4px; bottom: 3px; height: 3px; border-radius: 2px; background: rgba(0,0,0,.55); overflow: hidden; }
+.piece .hpbar i { display: block; height: 100%; background: linear-gradient(90deg, #6f9e4a, #b9d96a); transition: width .2s; }
+.piece.enemy { border-color: rgba(210,90,60,.5); }
+.piece.enemy .hpbar i { background: linear-gradient(90deg, #a33a2a, #d96a4a); }
+.piece.hit { animation: hitShake .25s; }
+@keyframes hitShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+.piece .dmg {
+  position: absolute; right: 3px; bottom: 10px;
+  font-size: 10px; font-weight: 700; color: #ff8a6a;
+  text-shadow: 0 1px 2px #000;
+  animation: floatUp .5s forwards;
+}
+@keyframes floatUp {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* ================= 手牌 ================= */
+#handBar { margin-top: 14px; }
+.bar-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; letter-spacing: 2px; color: var(--gold); }
+#hand { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.hand-slot {
+  aspect-ratio: 1.15 / 1;
+  display: flex; align-items: stretch;
+  border: 1px dashed rgba(201,165,90,.18);
+  border-radius: 6px;
+  background: rgba(255,255,255,.015);
+}
+.hand-slot .empty { margin: auto; font-size: 11px; color: rgba(255,255,255,.12); }
+
+/* ================= 选中信息条 ================= */
+.selection-bar {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(30,25,18,.7);
+  font-size: 12px;
+}
+.selection-bar.hidden { display: none; }
+.selection-bar .sel-name { color: var(--gold-bright); font-weight: 600; letter-spacing: 1px; }
+.selection-bar .sel-stats { color: var(--muted); }
+.selection-bar .sel-traits { color: #9fbf7f; }
+.selection-bar .sel-equip { color: #b9a6e0; }
+.selection-bar .spacer { flex: 1; }
+.selection-bar button { padding: 3px 10px; font-size: 12px; }
+
+/* ================= 胜利横幅 ================= */
+.banner {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(circle, rgba(12,9,5,.55), rgba(12,9,5,0) 70%);
+  animation: bannerIn .35s ease-out;
+}
+.banner.hidden { display: none; }
+.banner-title { font-size: 44px; letter-spacing: 14px; color: var(--gold-bright); text-shadow: 0 0 24px rgba(201,165,90,.55), 0 4px 12px #000; font-weight: 700; }
+.banner-sub { font-size: 14px; color: var(--gold); letter-spacing: 3px; text-shadow: 0 2px 8px #000; }
+.banner.lose .banner-title { color: #d97a62; text-shadow: 0 0 24px rgba(180,60,30,.5), 0 4px 12px #000; }
+@keyframes bannerIn { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }

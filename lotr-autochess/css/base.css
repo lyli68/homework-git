@@ -1,0 +1,42 @@
+/* =========================================================
+   基础样式：配色变量、重置、顶栏、整体布局
+   ========================================================= */
+:root {
+  --bg: #120f0b;
+  --line: #3d3323;
+  --gold: #c9a55a;
+  --gold-bright: #e8c97e;
+  --gold-dim: #8a713f;
+  --text: #e8ddc8;
+  --muted: #a4947a;
+  --red: #a34a3a;
+  --green: #6f8f5a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 14px;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(201,165,90,.08), transparent 60%),
+    radial-gradient(800px 460px at 95% 100%, rgba(140,50,35,.07), transparent 60%),
+    var(--bg);
+}
+#app { max-width: 1180px; margin: 0 auto; padding: 16px 16px 30px; }
+
+/* ================= 顶部信息栏 ================= */
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+h1 { margin: 0; font-size: 22px; letter-spacing: 6px; color: var(--gold); font-weight: 600; text-shadow: 0 2px 12px rgba(201,165,90,.25); }
+h1 span { color: var(--gold-dim); font-size: 11px; letter-spacing: 2px; margin-left: 6px; }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat { border: 1px solid var(--line); background: rgba(30,25,18,.8); padding: 5px 10px; border-radius: 4px; font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+.stat b { color: var(--gold-bright); font-weight: 600; margin-left: 4px; }
+.stat.phase.buy { color: #9fbf7f; border-color: rgba(111,143,90,.4); }
+.stat.phase.battle { color: #d98a6a; border-color: rgba(163,74,58,.5); }
+.stat.phase.settle { color: var(--gold); }
+.stat.phase.over { color: #d96a5a; border-color: rgba(163,74,58,.6); }
+
+/* ================= 主区域布局 ================= */
+main { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 14px; align-items: start; }

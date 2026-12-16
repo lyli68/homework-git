@@ -1,0 +1,12 @@
+/* =========================================================
+   响应式：窄屏改为单列布局
+   ========================================================= */
+@media (max-width: 880px) {
+  main { grid-template-columns: 1fr; }
+  #shop { grid-template-columns: repeat(2, 1fr); }
+  #hand { grid-template-columns: repeat(4, 1fr); }
+  .cell { aspect-ratio: 1 / 1; }
+  h1 { font-size: 18px; letter-spacing: 4px; }
+  .shop-head { flex-wrap: wrap; }
+  .banner-title { font-size: 30px; letter-spacing: 8px; }
+}
